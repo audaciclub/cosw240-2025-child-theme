@@ -51,7 +51,7 @@
               "fontStyle": "normal",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/geo/Geo-Regular.woff2"
+                "file:./assets/fonts/Geo-Regular.woff2"
               ]
             },
             {
@@ -60,7 +60,7 @@
               "fontStyle": "italic",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/geo/Geo-Italic.woff2"
+                "file:./assets/fonts/Geo-Italic.woff2"
               ]
             }
           ]
@@ -76,7 +76,7 @@
               "fontStyle": "normal",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/martian-mono/MartianMono-VariableFont_wdth,wght.woff2"
+                "file:./assets/fonts/MartianMono-VariableFont_wdth,wght.woff2"
               ]
             }
           ]
@@ -92,7 +92,7 @@
               "fontStyle": "normal",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/bytesized/Bytesized-Regular.woff2"
+                "file:./assets/fonts/Bytesized-Regular.woff2"
               ]
             }
           ]
