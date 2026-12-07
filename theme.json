@@ -31,6 +31,11 @@
           "color": "#9fcc2e"
         },
         {
+          "slug": "tan",
+          "name": "Tan",
+          "color": "#f3ede5"
+        },
+        {
           "slug": "white",
           "name": "White",
           "color": "#ffffff"
@@ -40,6 +45,22 @@
     "typography": {
       "fluid": true,
       "fontFamilies": [
+        {
+          "name": "Barlow Condensed",
+          "slug": "barlow-condensed",
+          "fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", Impact, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Barlow Condensed",
+              "fontWeight": "800",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/BarlowCondensed-ExtraBoldItalic.woff2"
+              ]
+            }
+          ]
+        },
         {
           "name": "Geo",
           "slug": "geo",
@@ -76,7 +97,7 @@
               "fontStyle": "normal",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/MartianMono-VariableFont_wdth,wght.woff2"
+                "file:./assets/fonts/MartianMono-VariableFont_wdthwght.woff2"
               ]
             }
           ]
@@ -138,7 +159,7 @@
   },
   "styles": {
     "color": {
-      "background": "#ffffff",
+      "background": "var(--wp--preset--color--tan)",
       "text": "#0e0f19"
     },
     "typography": {
@@ -149,9 +170,11 @@
     "elements": {
       "heading": {
         "typography": {
-          "fontFamily": "var(--wp--preset--font-family--geo)",
+          "fontFamily": "var(--wp--preset--font-family--barlow-condensed)",
           "lineHeight": "1.05",
-          "fontWeight": "400"
+          "fontWeight": "800",
+          "fontStyle": "italic",
+          "textTransform": "uppercase"
         },
         "color": {
           "text": "#0e0f19"
@@ -177,6 +200,14 @@
           "fontFamily": "var(--wp--preset--font-family--martian-mono)",
           "fontWeight": "600"
         }
+      }
+    },
+    "spacing": {
+      "padding": {
+        "top": "0",
+        "right": "0",
+        "bottom": "0",
+        "left": "0"
       }
     }
   },

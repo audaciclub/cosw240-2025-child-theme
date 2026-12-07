@@ -1,0 +1,30 @@
+/* WordPress adapters: maps the prototype's markup rules onto core block output. Loaded globally after base.css. */
+.wp-site-blocks>*{margin-block-start:0!important}
+.wp-site-blocks main>*{margin-block:0}
+.site-header .wp-block-group,.site-footer .wp-block-group{margin-block:0}
+/* header */
+.site-header__bar{max-width:1200px;margin-inline:auto!important;flex-wrap:nowrap}
+.site-header__brand{margin:0 auto 0 0!important}
+.site-header__brand a{color:inherit;text-decoration:none}
+.site-nav .wp-block-navigation__container{gap:0}
+.site-nav .wp-block-navigation-item__content{font:600 .74rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.site-nav .wp-block-navigation-item__content:hover{color:var(--red)}
+.site-nav .wp-block-navigation__container>li+li::before{content:"/";margin:0 .9em;color:var(--red);font:600 .74rem/1 var(--body)}
+.site-nav .wp-block-navigation__responsive-container-open svg{width:30px;height:30px}
+.site-nav .wp-block-navigation__responsive-container.is-menu-open{background:var(--ink);color:#fff}
+.site-nav .is-menu-open .wp-block-navigation-item__content{color:#fff;font-size:.9rem}
+.site-nav .is-menu-open .wp-block-navigation__container>li+li::before{display:none}
+.site-header .wp-block-search__button{background:transparent;color:var(--ink);border:0;padding:8px;min-height:44px}
+.site-header .wp-block-search__button:hover{color:var(--red);background:transparent}
+.site-header .wp-block-search__button svg{width:28px;height:28px;fill:currentColor}
+@media(max-width:599px){.site-header .wp-block-search{order:2}.site-header .site-nav{order:3}}
+/* footer */
+.site-footer .wp-block-site-title{margin:0}
+.site-footer__brand a{text-decoration:none}
+.site-footer__inner{max-width:1200px;margin-inline:auto!important}
+.site-footer__inner>.wp-block-group,.site-footer__inner>.wp-block-navigation,.site-footer__inner>.wp-block-social-links{margin:0}
+.site-footer .wp-block-navigation-item__content{color:#fff;text-decoration:none}
+.site-footer .wp-block-navigation-item__content:hover{color:var(--lime)}
+.site-footer .wp-block-social-links{gap:6px}
+.site-footer .wp-block-social-links .wp-social-link a{padding:8px}
+.site-footer__legal{margin:0 auto!important}

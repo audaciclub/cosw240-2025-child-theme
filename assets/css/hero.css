@@ -1,0 +1,34 @@
+/* Campaign Hero — true 9:16. Layers back→front:
+   env (photo) · atmos (haze/dither) · orn (Geo glyph, optional) · gfx (stripes) · artist (cutout, optional)
+   · fg (shadow + bottom stripes) · ui (badge, dropdown, CTA).
+   Stand-in: env is one flattened photo; in production env and artist are separate files.
+   Knobs: --accent --atmos --dither --env-y --orn-* --artist-* */
+.hero{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:9/16;container-type:inline-size;background:var(--env-tint,#8d1218)}
+.hero>*{position:absolute}
+.hero__env{inset:0}
+.hero__env img{mix-blend-mode:multiply;display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--env-y,50%)}
+.hero__atmos{inset:0;opacity:var(--atmos,1);background:linear-gradient(180deg,rgba(14,15,25,0) 55%,rgba(14,15,25,.38))}
+.hero__atmos::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(14,15,25,.7) .9px,transparent 1.3px) 0 0/4px 4px;opacity:var(--dither,.1);-webkit-mask:linear-gradient(transparent 40%,#000);mask:linear-gradient(transparent 40%,#000)}
+.hero__orn{inset:0;pointer-events:none}
+.hero__glyph{position:absolute;right:var(--orn-x,-16%);top:var(--orn-y,-4%);font-family:var(--ornament);font-style:italic;font-size:62vw;font-size:var(--orn-size,150cqw);line-height:.8;text-transform:uppercase;color:var(--accent);opacity:var(--orn-opacity,.95);transform:rotate(var(--orn-rot,-6deg))}
+.hero__gfx{inset:0;pointer-events:none}
+.hero__line{left:0;bottom:10.5%;width:64%;height:4px;background:var(--accent);transform-origin:left;transform:skewX(-30deg)}
+.hero__artist{left:50%;bottom:var(--artist-y,0);width:calc(100% * var(--artist-scale,1));transform:translateX(calc(-50% + var(--artist-x,0%)))}
+.hero__artist img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(14,15,25,.35))}
+.hero__fg{left:0;right:0;bottom:0;height:12px;pointer-events:none;background:linear-gradient(var(--red) 0 58%,var(--surface) 58% 70%,var(--green) 70%)}
+.hero__ui{inset:3.2% 4% auto;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hero__ui>*{pointer-events:auto}
+
+.badge{position:relative;flex:0 1 auto;min-width:0;max-width:calc(100% - 118px);padding:7px 16px 10px 14px;background:var(--ink);color:#fff;text-decoration:none;transform:skewX(-8deg);box-shadow:9px 9px 0 var(--accent)}
+.badge small{display:block;font:800 clamp(.8rem,4.6cqw,1.05rem)/1.1 var(--display);font-style:italic;text-transform:uppercase;color:var(--accent)}
+.badge strong{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:800 clamp(1.2rem,7cqw,2.5rem)/.95 var(--display);font-style:italic;text-transform:uppercase}
+.badge:hover{background:var(--red)}
+.dd{position:relative;flex:none}
+.dd summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;background:#fff;color:var(--ink);border:2px solid var(--ink);font:800 1.15rem/1 var(--display);font-style:italic;letter-spacing:.02em;text-transform:uppercase;cursor:pointer}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"";border:6px solid transparent;border-top-color:currentColor;border-bottom:0}
+.dd[open] summary::after{transform:rotate(180deg)}
+.dd ul{position:absolute;right:0;top:calc(100% + 4px);width:min(220px,60cqw);max-height:230px;overflow:auto;margin:0;padding:6px 0;list-style:none;background:var(--ink);box-shadow:5px 5px 0 var(--accent)}
+.dd a{display:block;padding:10px 14px;color:#fff;font:600 .8rem/1.3 var(--body);text-decoration:none}
+.dd a:hover{background:var(--red)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

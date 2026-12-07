@@ -1,0 +1,17 @@
+/* Fonts are registered in theme.json (fontFace), not here.
+   AUDACI tokens — one place for colour, type, shape. A colourway plugin overrides only the "theme" block. */
+:root{
+  --ink:#0e0f19;--steel:#8b939c;--red:#b4151c;--green:#2f5b3a;--lime:#9fcc2e;--white:#fff;
+  --tan:#f3ede5;--tan-2:#e9e1d5;--muted:#565c64;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;   /* headlines: heavy condensed italic (matches mockups) */
+  --ornament:Geo,"Arial Narrow",Impact,sans-serif;                 /* Geo: oversized/abstract ornament only */
+  --body:"Martian Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --pixel:Bytesized,monospace;
+  /* theme block */
+  --surface:var(--tan);--text:var(--ink);--accent:var(--lime);--badge:var(--red);--active:var(--red);
+  --dark:var(--ink);--on-dark:#fff;--radius:0;--offset:6px;
+  /* aliases so original style.css rules (404/bio) work unchanged */
+  --audaci-ink:var(--ink);--audaci-steel:var(--steel);--audaci-red:var(--red);--audaci-green:var(--green);--audaci-lime:var(--lime);--audaci-display:var(--display);--audaci-body:var(--body);
+  --ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18 18 6M8 6h10v10' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+  --ar2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
+}

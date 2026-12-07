@@ -58,3 +58,26 @@ function audaci_enqueue_foundation() {
 		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' )
 	);
 }
+
+// Audaci v2: global tokens/base/wp adapters, plus per-template CSS.
+add_action( 'wp_enqueue_scripts', 'audaci_enqueue_v2', 30 );
+function audaci_enqueue_v2() {
+	$files = array( 'tokens', 'base', 'wp' );
+	if ( is_front_page() ) {
+		$files = array_merge( $files, array( 'hero', 'home' ) );
+	} elseif ( is_singular( 'artist' ) ) {
+		$files = array_merge( $files, array( 'hero', 'artist' ) );
+	} elseif ( is_404() ) {
+		$files[] = 'legacy-404';
+	}
+	$prev = 'audaci-foundation';
+	foreach ( $files as $f ) {
+		$rel  = "assets/css/{$f}.css";
+		$path = get_theme_file_path( $rel );
+		if ( ! file_exists( $path ) ) {
+			continue;
+		}
+		wp_enqueue_style( "audaci-{$f}", get_theme_file_uri( $rel ), array( $prev ), filemtime( $path ) );
+		$prev = "audaci-{$f}";
+	}
+}
