@@ -81,3 +81,21 @@ function audaci_enqueue_v2() {
 		$prev = "audaci-{$f}";
 	}
 }
+function audaci_register_portfolio_cpt() {
+    register_post_type( 'portfolio', array(
+        'labels' => array(
+            'name'          => 'Portfolio',
+            'singular_name' => 'Portfolio Item',
+            'add_new_item'  => 'Add New Portfolio Item',
+            'edit_item'     => 'Edit Portfolio Item',
+            'all_items'     => 'All Portfolio Items',
+        ),
+        'public'       => true,
+        'has_archive'  => 'portfolios',
+        'show_in_rest' => true,
+        'menu_icon'    => 'dashicons-portfolio',
+        'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+        'rewrite'      => array( 'slug' => 'portfolio' ),
+    ) );
+}
+add_action( 'init', 'audaci_register_portfolio_cpt' );
