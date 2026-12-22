@@ -28,3 +28,16 @@
 .site-footer .wp-block-social-links{gap:6px}
 .site-footer .wp-block-social-links .wp-social-link a{padding:8px}
 .site-footer__legal{margin:0 auto!important}
+/* fix: theme.json heading colour (ink) was overriding light text on dark sections */
+.home-hero h1,.about h2,.band--j h3{color:inherit}
+/* fix: header search was clipped to 44px; open the field as a full-width row under the header */
+.site-header .wp-block-search.site-search{display:block;flex:none;width:44px;height:44px;overflow:visible}
+.site-header .site-search .wp-block-search__inside-wrapper{position:static;height:100%;overflow:visible}
+.site-header .site-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input{position:absolute;z-index:40;top:100%;left:0;right:0;width:100%!important;height:52px;margin:0;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:400 1rem var(--body);opacity:1}
+/* search results: space between the heading and the search box */
+body.search main>.wp-block-search{margin-top:20px}
+/* search results: space below the header stripes, and a hover state on each result */
+body.search .wp-site-blocks>main{padding-top:32px}
+body.search .wp-block-post{padding:12px;transition:background-color .15s,box-shadow .15s}
+body.search .wp-block-post:hover,body.search .wp-block-post:focus-within{background:#fff;box-shadow:6px 6px 0 var(--accent)}
+body.search .wp-block-post:hover .wp-block-post-title a,body.search .wp-block-post:focus-within .wp-block-post-title a{color:var(--red)}

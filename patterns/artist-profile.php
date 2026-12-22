@@ -14,7 +14,7 @@
     <div class="hero__fg" aria-hidden="true"></div>
     <div class="hero__ui">
       <a class="badge" href="#" data-component="latest-release-badge"><small>Latest release</small><strong data-field="campaign_badge_text">Ivory Nights EP</strong></a>
-      <details class="dd" data-component="artist-directory"><summary>Artists</summary><ul><li><a href="#">Nathi501</a></li><li><a href="#">Simba MagneticDJ</a></li><li><a href="#">Lebza Vibe</a></li><li><a href="#">Zee Luxe</a></li><li><a href="#">Mvelo Keys</a></li><li><a href="#">Bando K</a></li></ul></details>
+      <details class="dd" data-component="artist-directory"><summary>Artists</summary><ul><?php audaci_artist_links(); ?></ul></details>
     </div>
   </div>
   <section class="profile" data-component="artist-identity">
@@ -40,6 +40,6 @@
     <div class="stripe stripe--footer"></div>
     <div class="artist-more__inner">
       <div class="cta"><p>F4F campaign</p><h2 data-field="campaign_cta_label">Join the F4F campaign.</h2><a class="btn ar" href="#" data-field="campaign_cta_url">Join F4F</a></div>
-      <div class="more"><h2>More artists</h2><ul><li><a href="#">Nathi501</a></li><li><a href="#">Simba MagneticDJ</a></li><li><a href="#">Lebza Vibe</a></li><li><a href="#">Zee Luxe</a></li><li><a href="#">Mvelo Keys</a></li><li><a href="#">Bando K</a></li></ul></div>
+      <div class="more"><h2>More artists</h2><ul><?php audaci_artist_links(); ?></ul></div>
     </div>
   </section>

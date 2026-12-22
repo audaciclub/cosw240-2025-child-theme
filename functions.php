@@ -99,3 +99,21 @@ function audaci_register_portfolio_cpt() {
     ) );
 }
 add_action( 'init', 'audaci_register_portfolio_cpt' );
+
+// Audaci: roster for the artist menus. Swap for a CPT query once Airtable sync is in place.
+function audaci_artist_links() {
+	$roster = array(
+		'casanova'          => 'Casanova',
+		'chris-melo'        => 'Chris Melo',
+		'elle-b'            => 'Elle B',
+		'kaythedj'          => 'KaytheDJ',
+		'keaevo'            => 'KeaEvo',
+		'nathi501'          => 'Nathi501',
+		'sbo-da-musical-chef' => 'Sbo Da Musical Chef',
+		'smash-keys'        => 'Smash Keys',
+		'teekay-rsa'        => 'Teekay RSA',
+	);
+	foreach ( $roster as $slug => $name ) {
+		printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( "/artist/{$slug}/" ) ), esc_html( $name ) );
+	}
+}
