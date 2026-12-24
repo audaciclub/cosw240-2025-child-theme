@@ -28,7 +28,7 @@
   <div class="bands">
     <article class="band band--a"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/band-artists.webp' ) ); ?>" alt="" width="480" height="480" loading="lazy"><div class="band__t"><p class="band__n">A / 001</p><h3>Artists</h3><p>Independent voices. Distinct perspectives. New directions.</p><a class="btn ar" href="<?php echo esc_url( home_url( '/artists/' ) ); ?>">Explore</a></div></article>
     <article class="band band--j"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/band-genre.webp' ) ); ?>" alt="" width="900" height="284" loading="lazy"><div class="band__t"><p class="band__n">A / 002</p><h3>Genre</h3><p>Soul at the center. Rhythm everywhere.</p><a class="btn ar" href="<?php echo esc_url( home_url( '/genres/' ) ); ?>">Explore</a></div></article>
-    <article class="band band--g"><div class="band__t"><p class="band__n">A / 003</p><h3>Reflection Journal</h3><p>The ideas, scenes and stories behind the sound.</p><a class="btn ar" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Explore</a></div><div class="band__img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/band-journal.webp' ) ); ?>" alt="" width="900" height="384" loading="lazy"></div></article>
+    <article class="band band--g"><div class="band__t"><p class="band__n">A / 003</p><h3>Blog</h3><p>The ideas, scenes and stories behind the sound.</p><a class="btn ar" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Explore</a></div><div class="band__img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/band-journal.webp' ) ); ?>" alt="" width="900" height="384" loading="lazy"></div></article>
   </div>
 
   <section class="about">

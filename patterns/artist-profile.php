@@ -22,7 +22,8 @@ $canvas = apply_filters( 'audaci_artist_canvas', get_theme_file_uri( 'assets/img
 $genres = taxonomy_exists( 'genre' ) ? get_the_terms( $id, 'genre' ) : false;
 $status = $get( 'artist_status' );
 $date   = $get( 'artist_status_updated', false ); // stored as Ymd.
-$collab = array_filter( (array) $get( 'artist_collaborators' ) );
+$collab = array_filter( array_filter( (array) $get( 'artist_collaborators' ) ), 'audaci_has_page' );
+$guest  = audaci_is_collaborator( $id );
 
 $releases = audaci_artist_releases( $id );
 $videos = get_posts( array( 'post_type' => 'artist_video', 'numberposts' => 12, 'meta_key' => 'video_artist', 'meta_value' => $id ) );
@@ -67,7 +68,7 @@ $listen = $links( array( 'artist_beatport_url' => 'Beatport' ) );
       	printf( '<img src="%s" alt="%s" width="320" height="320">', esc_url( get_theme_file_uri( 'assets/img/avatar-elle-b.webp' ) ), esc_attr( $name ) );
       }
       ?></figure>
-      <div class="profile__id"><p class="profile__aff" data-field="artist_affiliation"><?php echo esc_html( $get( 'artist_affiliation' ) ?: 'Audaci Records' ); ?></p><h1 class="profile__name" data-field="post_title"><?php echo esc_html( $name ); ?></h1></div>
+      <div class="profile__id"><p class="profile__aff" data-field="artist_affiliation"><?php echo esc_html( $get( 'artist_affiliation' ) ?: ( $guest ? 'Collaborator' : 'Audaci Records' ) ); ?></p><h1 class="profile__name" data-field="post_title"><?php echo esc_html( $name ); ?></h1></div>
     </div>
     <?php if ( $get( 'artist_bio' ) ) : ?>
     <p class="profile__bio" data-field="artist_bio"><?php echo nl2br( esc_html( $get( 'artist_bio' ) ) ); ?></p>
@@ -85,7 +86,8 @@ $listen = $links( array( 'artist_beatport_url' => 'Beatport' ) );
       <ul class="collabs__stack" aria-hidden="true"><?php foreach ( $collab as $c ) { echo '<li>' . get_the_post_thumbnail( $c, 'thumbnail', array( 'alt' => '' ) ) . '</li>'; } ?></ul>
       <div><p class="collabs__label">Top collaborators</p><p class="collabs__names"><?php
       echo implode( ', ', array_map( function ( $c ) {
-      	return sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $c ) ), esc_html( get_the_title( $c ) ) );
+      	$title = esc_html( get_the_title( $c ) );
+      	return audaci_has_page( $c ) ? sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $c ) ), $title ) : $title;
       }, $collab ) );
       ?></p></div>
     </div>
@@ -98,19 +100,10 @@ $listen = $links( array( 'artist_beatport_url' => 'Beatport' ) );
     <?php if ( $releases ) : ?>
     <ul class="grid" data-component="release-grid"><?php
     foreach ( $releases as $i => $r ) :
-    	// Until release pages exist, a cover opens the first streaming link filled in.
-    	$href = '';
-    	foreach ( array( 'spotify', 'apple', 'youtube', 'beatport' ) as $service ) {
-    		$href = $href ?: (string) get_post_meta( $r->ID, "release_{$service}_url", true );
-    	}
     	$cover = get_the_post_thumbnail( $r, 'medium_large', array( 'alt' => get_the_title( $r ), 'sizes' => '33vw' ) ) ?: esc_html( get_the_title( $r ) );
     	$tag   = 0 === $i ? '<span class="tag">LATEST</span>' : '';
     	$class = 0 === $i ? 'tile tile--latest' : 'tile';
-    	if ( $href ) {
-    		printf( '<li><a class="%s" href="%s" target="_blank" rel="noopener">%s%s</a></li>', esc_attr( $class ), esc_url( $href ), $tag, $cover ); // phpcs:ignore
-    	} else {
-    		printf( '<li><span class="%s">%s%s</span></li>', esc_attr( $class ), $tag, $cover ); // phpcs:ignore
-    	}
+    	printf( '<li><a class="%s" href="%s">%s%s</a></li>', esc_attr( $class ), esc_url( get_permalink( $r ) ), $tag, $cover ); // phpcs:ignore
     endforeach;
     ?></ul>
     <?php endif; ?>

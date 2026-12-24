@@ -67,6 +67,8 @@ function audaci_enqueue_v2() {
 		$files = array_merge( $files, array( 'hero', 'home' ) );
 	} elseif ( is_singular( 'artist' ) ) {
 		$files = array_merge( $files, array( 'hero', 'artist' ) );
+	} elseif ( is_singular( array( 'release', 'track' ) ) ) {
+		$files[] = 'release';
 	} elseif ( is_404() ) {
 		$files[] = 'legacy-404';
 	}
@@ -121,5 +123,10 @@ function audaci_artist_links() {
 }
 
 require_once get_theme_file_path( 'inc/artist.php' );
+require_once get_theme_file_path( 'inc/talent.php' );
 require_once get_theme_file_path( 'inc/release.php' );
+require_once get_theme_file_path( 'inc/track.php' );
 require_once get_theme_file_path( 'inc/f4f.php' );
+require_once get_theme_file_path( 'inc/pages.php' );
+require_once get_theme_file_path( 'inc/contact.php' );
+require_once get_theme_file_path( 'inc/invite.php' );

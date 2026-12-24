@@ -11,8 +11,9 @@
 .site-nav .wp-block-navigation-item__content:hover{color:var(--red)}
 .site-nav .wp-block-navigation__container>li+li::before{content:"/";margin:0 .9em;color:var(--red);font:600 .74rem/1 var(--body)}
 .site-nav .wp-block-navigation__responsive-container-open svg{width:30px;height:30px}
-.site-nav .wp-block-navigation__responsive-container.is-menu-open{background:var(--ink);color:#fff}
-.site-nav .is-menu-open .wp-block-navigation-item__content{color:#fff;font-size:.9rem}
+.site-nav .wp-block-navigation__responsive-container.is-menu-open{background:var(--ink)!important;color:#fff!important}
+.site-nav .is-menu-open .wp-block-navigation__container{gap:18px}
+.site-nav .is-menu-open .wp-block-navigation-item__content{color:#fff;font-size:.9rem;text-decoration:none}
 .site-nav .is-menu-open .wp-block-navigation__container>li+li::before{display:none}
 .site-header .wp-block-search__button{background:transparent;color:var(--ink);border:0;padding:8px;min-height:44px}
 .site-header .wp-block-search__button:hover{color:var(--red);background:transparent}
@@ -33,7 +34,7 @@
 /* fix: header search was clipped to 44px; open the field as a full-width row under the header */
 .site-header .wp-block-search.site-search{display:block;flex:none;width:44px;height:44px;overflow:visible}
 .site-header .site-search .wp-block-search__inside-wrapper{position:static;height:100%;overflow:visible}
-.site-header .site-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input{position:absolute;z-index:40;top:100%;left:0;right:0;width:100%!important;height:52px;margin:0;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:400 1rem var(--body);opacity:1}
+.site-header .site-search:not(.wp-block-search__searchfield-hidden) .wp-block-search__input{position:absolute;z-index:40;top:100%;left:12px;right:12px;width:calc(100% - 24px)!important;max-width:calc(100vw - 24px);box-sizing:border-box;height:52px;margin:0;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:400 1rem var(--body);opacity:1}
 /* search results: space between the heading and the search box */
 body.search main>.wp-block-search{margin-top:20px}
 /* search results: space below the header stripes, and a hover state on each result */
@@ -41,3 +42,10 @@ body.search .wp-site-blocks>main{padding-top:32px}
 body.search .wp-block-post{padding:12px;transition:background-color .15s,box-shadow .15s}
 body.search .wp-block-post:hover,body.search .wp-block-post:focus-within{background:#fff;box-shadow:6px 6px 0 var(--accent)}
 body.search .wp-block-post:hover .wp-block-post-title a,body.search .wp-block-post:focus-within .wp-block-post-title a{color:var(--red)}
+
+.site-header .site-search .wp-block-search__input:focus{outline-offset:0}
+/* five menu items need a hamburger up to tablet width */
+@media(min-width:600px) and (max-width:999px){
+  .site-header .site-nav .wp-block-navigation__responsive-container-open:not(.always-shown){display:flex}
+  .site-header .site-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open){display:none}
+}

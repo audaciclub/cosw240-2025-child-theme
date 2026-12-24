@@ -97,3 +97,14 @@ main{--c:20px}
 .sign{display:inline-block;margin:26px 0 0;padding:10px 14px;background:var(--lime);color:var(--ink);font:800 1.1rem/1 var(--display);font-style:italic;text-transform:uppercase}
 .about .ghost{display:block;position:absolute;right:2%;bottom:-4%;color:#fff;opacity:.07;font-size:clamp(9rem,28vw,20rem)}
 .home-hero .badge{background:var(--red)}.home-hero .badge:hover{background:#fff;color:var(--ink)}
+
+/* menu opens above the headline copy */
+.home-hero .hero__ui{z-index:6}
+.home-hero .dd ul{max-height:min(60vh,420px)}
+/* phone and tablet: lift the artist so the headline sits below the face */
+@media(max-width:899px){
+  .home-hero__artist{top:80px;width:min(100%,480px)}
+  .home-hero{height:clamp(790px,108svh,940px)}
+  .home-hero__copy{padding-top:0}
+}
+@media(min-width:600px) and (max-width:899px){.home-hero__artist{left:auto;right:0;transform:none}}

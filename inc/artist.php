@@ -35,7 +35,8 @@ function audaci_artist_fields() {
 		'show_in_rest' => 1,
 		'location'     => array( array( array( 'param' => 'post_type', 'operator' => '==', 'value' => 'artist_video' ) ) ),
 		'fields'       => array(
-			$field( 'video_artist', 'Artist', 'post_object', array( 'post_type' => array( 'artist' ), 'return_format' => 'id', 'required' => 1 ) ),
+			$field( 'video_artist', 'Artist (shows on their Watch tab)', 'post_object', array( 'post_type' => array( 'artist' ), 'return_format' => 'id', 'allow_null' => 1 ) ),
+			$field( 'video_release', 'Release (shows on its release page)', 'post_object', array( 'post_type' => array( 'release' ), 'return_format' => 'id', 'allow_null' => 1, 'instructions' => 'For fan videos, pick only the release.' ) ),
 			$field( 'video_url', 'TikTok video URL', 'url', array( 'required' => 1 ) ),
 		),
 	) );
@@ -74,4 +75,12 @@ function audaci_seed_roster() {
 		}
 	}
 	update_option( 'audaci_roster_seeded', 1 );
+}
+
+add_filter( 'acf/validate_value/key=field_audaci_video_artist', 'audaci_check_video_home', 10, 2 );
+function audaci_check_video_home( $valid, $value ) {
+	if ( true === $valid && ! $value && empty( $_POST['acf']['field_audaci_video_release'] ) ) {
+		return 'Pick an artist or a release.';
+	}
+	return $valid;
 }
